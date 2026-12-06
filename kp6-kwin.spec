@@ -4,7 +4,7 @@
 # Conditional build:
 %bcond_with	tests		# test suite
 
-%define		kdeplasmaver	6.8.3
+%define		kdeplasmaver	6.8.4
 %define		kf_ver		6.5.0
 %define		kp_ver		6.6.0
 %define		qt_ver		6.7.0
@@ -13,12 +13,12 @@
 Summary:	KDE Window manager
 Summary(pl.UTF-8):	Zarządca okien KDE
 Name:		kp6-%{kpname}
-Version:	6.8.3
+Version:	6.8.4
 Release:	1
 License:	LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/plasma/%{kdeplasmaver}/%{kpname}-%{version}.tar.xz
-# Source0-md5:	2db6acb1dbddaa7b7ba8702a272bf35a
+# Source0-md5:	5ccc29f826c89721626da7895d0f6e54
 URL:		https://kde.org/
 BuildRequires:	EGL-devel
 BuildRequires:	Mesa-libgbm-devel >= 21.3
@@ -111,7 +111,7 @@ BuildRequires:	xorg-lib-libXi-devel
 BuildRequires:	xorg-lib-libxcvt-devel >= 0.1.1
 BuildRequires:	xorg-lib-libxkbcommon-devel >= 0.7.0
 BuildRequires:	xorg-lib-libxkbcommon-x11-devel >= 0.7.0
-BuildRequires:	xorg-xserver-Xwayland-devel
+BuildRequires:	xorg-xserver-Xwayland-devel >= 23.1.0
 BuildRequires:	xz
 Requires:	%{name}-data = %{version}-%{release}
 Requires:	Qt6Concurrent >= %{qt_ver}
@@ -212,7 +212,8 @@ Pliki nagłówkowe dla programistów używających %{kpname}.
 	-G Ninja \
 	%{!?with_tests:-DBUILD_TESTING=OFF} \
 	-DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
-	-DKDE_INSTALL_DOCBUNDLEDIR=%{_kdedocdir}
+	-DKDE_INSTALL_DOCBUNDLEDIR=%{_kdedocdir} \
+	-DXwayland_EXECUTABLE=%{_bindir}/Xwayland
 
 %ninja_build -C build
 
